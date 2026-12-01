@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lengua · Unidad 2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600&display=swap">
+<style>
+/* Layout: misma ficha de clase que la de los verbos — cabecera, selectores de presentación y modo, y el contenido como hoja con la tinta azul del bolígrafo */
+:root {
+  --paper: #fbfcfe;
+  --sheet: #ffffff;
+  --rule: #dbe3ee;
+  --ink: #1b2433;
+  --muted: #5d6b80;
+  --pen: #1f4fd1;
+  --pen-soft: #e6edff;
+  --ok: #157a43;
+  --ok-soft: #e2f5ea;
+  --bad: #c0352b;
+  --bad-soft: #fde8e6;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-hand: "Caveat", "Comic Sans MS", cursive;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #10141c; --sheet: #171d28; --rule: #2a3445; --ink: #e8edf5; --muted: #9aa7bb;
+    --pen: #8fb0ff; --pen-soft: #1f2b47; --ok: #5fd394; --ok-soft: #173325; --bad: #ff8a7e; --bad-soft: #3a1f1d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #10141c; --sheet: #171d28; --rule: #2a3445; --ink: #e8edf5; --muted: #9aa7bb;
+  --pen: #8fb0ff; --pen-soft: #1f2b47; --ok: #5fd394; --ok-soft: #173325; --bad: #ff8a7e; --bad-soft: #3a1f1d;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.55 var(--f-body); }
+.wrap { max-width: 860px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: grid; gap: 20px; }
+.wrap > * { min-width: 0; }
+header { display: grid; gap: 6px; }
+.eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+h1 { font: 800 clamp(30px, 6vw, 44px)/1.05 var(--f-display); margin: 0; text-wrap: balance; }
+h1 span { color: var(--pen); }
+.lead { margin: 0; color: var(--muted); max-width: 62ch; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+.seg { display: inline-flex; border: 1.5px solid var(--rule); border-radius: 10px; overflow: hidden; background: var(--sheet); }
+.seg button { font: 700 14px var(--f-body); color: var(--muted); background: none; border: 0; padding: 8px 14px; cursor: pointer; }
+.seg button + button { border-left: 1.5px solid var(--rule); }
+.seg button[aria-pressed="true"] { background: var(--pen); color: var(--sheet); }
+button:focus-visible, textarea:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+.label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-right: 8px; }
+
+/* Repasar */
+.notes { display: grid; gap: 18px; }
+.pres { display: grid; gap: 14px; }
+.pres > h2 { font: 800 24px/1.15 var(--f-display); margin: 8px 0 0; color: var(--pen); text-wrap: balance; }
+.sheet { background: var(--sheet); border: 1.5px solid var(--rule); border-radius: 12px; padding: 16px 18px; display: grid; gap: 8px; min-width: 0; }
+.sheet h3 { font: 800 18px/1.2 var(--f-display); margin: 0; text-wrap: balance; }
+.sheet p { margin: 0; max-width: 68ch; }
+.sheet ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.ex { font: 600 21px/1.2 var(--f-hand); color: var(--pen); }
+.key { background: var(--pen-soft); border-radius: 4px; padding: 0 4px; font-weight: 700; }
+.chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-weight: 700; }
+.chain span:nth-child(odd) { background: var(--pen-soft); color: var(--pen); border-radius: 8px; padding: 4px 10px; }
+.chain span:nth-child(even) { color: var(--muted); }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 520px; }
+th { text-align: left; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 8px 10px; border-bottom: 2px solid var(--rule); }
+td { padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 700; }
+.warn { background: var(--bad-soft); color: var(--ink); border-radius: 10px; padding: 10px 14px; }
+.warn b { color: var(--bad); }
+
+/* Tarjetas */
+.cardzone { display: grid; gap: 14px; }
+.card { background: var(--sheet); border: 1.5px solid var(--rule); border-radius: 14px; padding: 22px 20px; min-height: 220px; display: grid; align-content: center; gap: 14px; cursor: pointer; text-align: left; font: inherit; color: inherit; width: 100%; }
+.card .tag { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.card .q { font: 800 clamp(20px, 4.5vw, 26px)/1.2 var(--f-display); text-wrap: balance; }
+.card .a { font: 600 clamp(22px, 5vw, 27px)/1.25 var(--f-hand); color: var(--pen); }
+.card .hint { font-size: 14px; color: var(--muted); }
+.counter { font: 800 18px var(--f-display); font-variant-numeric: tabular-nums; }
+
+/* Examen escrito: cada pregunta es un folio con renglones donde escribes */
+.exam { display: grid; gap: 14px; }
+.exam .tip { background: var(--pen-soft); border-radius: 10px; padding: 12px 16px; margin: 0; }
+.qcard { background: var(--sheet); border: 1.5px solid var(--rule); border-radius: 12px; padding: 16px 18px; display: grid; gap: 10px; }
+.qcard .num { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.qcard label { font-weight: 700; font-size: 17px; }
+.qcard textarea {
+  width: 100%; min-height: 140px; resize: vertical; border: 0; border-radius: 6px; padding: 4px 6px;
+  font: 600 23px/32px var(--f-hand); color: var(--pen); background-color: var(--paper);
+  background-image: linear-gradient(to bottom, transparent 31px, var(--rule) 31px);
+  background-size: 100% 32px; background-attachment: local;
+}
+.qcard .words { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.status { font-weight: 700; }
+.status.good { color: var(--ok); }
+.status.meh { color: var(--bad); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn { font: 700 15px var(--f-body); border-radius: 10px; padding: 10px 18px; cursor: pointer; border: 1.5px solid var(--pen); background: var(--sheet); color: var(--pen); }
+.btn.primary { background: var(--pen); color: var(--sheet); }
+.btn.danger { border-color: var(--bad); color: var(--bad); }
+@media (prefers-reduced-motion: no-preference) { .btn { transition: background .15s, border-color .15s; } }
+
+@media (max-width: 600px) {
+  .wrap { padding-block: 20px 40px; gap: 16px; }
+  .controls > div { display: grid; gap: 4px; width: 100%; }
+  .seg { display: flex; width: 100%; }
+  .seg button { flex: 1; padding: 10px 6px; }
+  .actions .btn { flex: 1 1 auto; padding: 12px 14px; }
+  .actions .status { width: 100%; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Lengua · 4º ESO · examen del miércoles 2 de diciembre</div>
+    <h1>Las lenguas de España <span>y el español de América</span></h1>
+    <p class="lead">Todo sale de las diapositivas de la profe, en el mismo orden. Primero repasa, luego practica con las tarjetas y termina con el examen escrito.</p>
+  </header>
+
+  <div class="controls">
+    <div><span class="label">Parte</span>
+      <div class="seg" id="topics">
+        <button data-t="esp" aria-pressed="false">España</button>
+        <button data-t="ame" aria-pressed="false">América</button>
+        <button data-t="all" aria-pressed="true">Las dos</button>
+      </div>
+    </div>
+    <div><span class="label">Modo</span>
+      <div class="seg" id="modes">
+        <button data-m="notes" aria-pressed="true">Repasar</button>
+        <button data-m="cards" aria-pressed="false">Tarjetas</button>
+        <button data-m="exam" aria-pressed="false">Examen escrito</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REPASAR -->
+  <section class="notes" id="notes">
+    <div class="pres" data-topic="esp">
+      <h2>1 · España, un Estado plurilingüe</h2>
+      <div class="sheet">
+        <p>España es un <span class="key">Estado plurilingüe</span>: junto con el <b>español</b>, que es la lengua oficial en todo el territorio, conviven <b>tres lenguas cooficiales</b>:</p>
+        <ul>
+          <li>El <b>catalán</b> (o <b>valenciano</b> en la Comunidad Valenciana).</li>
+          <li>El <b>vasco o euskera</b>.</li>
+          <li>El <b>gallego</b>.</li>
+        </ul>
+        <p class="warn"><b>Ojo:</b> plurilingüe no significa que todas las personas hablen varias lenguas, sino que en un mismo Estado conviven diferentes lenguas.</p>
+      </div>
+
+      <h2>2 · Origen de las lenguas de España</h2>
+      <div class="sheet">
+        <h3>2.1 Los pueblos prerromanos</h3>
+        <p>Al principio, la Península estaba habitada por diversos pueblos, cada uno con su propia lengua:</p>
+        <ul>
+          <li>En el <b>norte</b>: celtas, astures, cántabros y vascos.</li>
+          <li>En el <b>sur y el este</b>: los íberos.</li>
+          <li><b>Tartesios, griegos y fenicios</b>: pueblos comerciantes que llegaron con sus propias lenguas.</li>
+        </ul>
+      </div>
+      <div class="sheet">
+        <h3>2.2 La romanización</h3>
+        <p>En el <b>siglo III a. C.</b> llegaron los romanos e impusieron la organización política, legislativa y cultural del Imperio romano. Poco a poco, los antiguos pobladores adoptaron el <span class="key">latín</span> como lengua común.</p>
+        <ul>
+          <li><span class="key">Latín clásico</span>: el de los hablantes instruidos.</li>
+          <li><span class="key">Latín vulgar</span>: el que hablaba el pueblo llano.</li>
+        </ul>
+        <p>En el <b>siglo V</b> llegaron los <b>pueblos germánicos</b> (suevos, vándalos, alanos y después visigodos) y cayó el Imperio romano. El latín vulgar se <b>fragmentó</b> en variedades que, con el tiempo, dieron lugar a las <span class="key">lenguas románicas o romances</span>.</p>
+        <p>La <b>única lengua prerromana</b> que sobrevivió fue la de los <b>vascos</b>, porque allí la romanización fue menos intensa.</p>
+      </div>
+      <div class="sheet">
+        <h3>2.3 La presencia del árabe</h3>
+        <p>En el año <b>711</b>, árabes, sirios y beréberes derrotaron a los visigodos y casi toda la Península quedó bajo dominio árabe, salvo zonas aisladas del norte.</p>
+        <ul>
+          <li><span class="key">Mudéjares y moriscos</span>: musulmanes que vivían en zonas cristianas.</li>
+          <li><span class="key">Mozárabes</span>: cristianos que se quedaron en territorio musulmán y conservaron su lengua.</li>
+          <li>También convivían con los <b>judíos</b>.</li>
+        </ul>
+        <p>El <b>árabe</b> era la lengua de cultura, pero la más hablada era el <b>mozárabe</b>, la lengua del pueblo.</p>
+      </div>
+      <div class="sheet">
+        <h3>2.4 La Reconquista cristiana</h3>
+        <p>Los reinos cristianos del norte avanzaron poco a poco hacia el sur hasta <b>1492</b>, con la toma del reino de Granada. A finales del siglo XV convivían <b>seis variedades lingüísticas</b>:</p>
+        <ul>
+          <li>De origen <b>no románico</b>: el vasco.</li>
+          <li>De origen <b>románico</b>: el galaicoportugués, el asturleonés, el castellano, el altoaragonés y el catalán.</li>
+        </ul>
+        <div class="chain" aria-label="Línea del tiempo">
+          <span>Prerromanos</span><span>→ s. III a. C. →</span><span>Romanización</span><span>→ s. V →</span><span>Germanos</span><span>→ 711 →</span><span>Árabes</span><span>→ s. XI-XV →</span><span>Reconquista</span><span>→ 1492 →</span><span>Granada</span>
+        </div>
+      </div>
+
+      <h2>3 · El castellano o español</h2>
+      <div class="sheet">
+        <ul>
+          <li><b>Nació</b> en la actual Cantabria, el norte de Burgos y La Rioja, y creció con la expansión del reino de Castilla.</li>
+          <li>En el <b>siglo XIII</b>, <b>Alfonso X el Sabio</b> lo hizo lengua oficial del reino, fijó sus normas y desarrolló su literatura.</li>
+          <li>Dos siglos después, con la llegada de <b>Colón a América</b>, se extendió por ese continente.</li>
+          <li>La <b>Real Academia Española</b> (siglo XVIII) ayudó de forma decisiva a su desarrollo.</li>
+          <li>Es la <b>lengua común</b> de todos los españoles y en algunas comunidades es oficial junto a las cooficiales (<b>Constitución, artículo 3</b>).</li>
+          <li>Fuera de España: muchos países de <b>América</b> y lengua oficial en <b>Guinea Ecuatorial</b>.</li>
+          <li>Es la <b>segunda lengua materna del mundo</b>, con casi <b>500 millones</b> de hablantes, solo por detrás del chino mandarín.</li>
+        </ul>
+      </div>
+
+      <h2>4 · Variedades del español</h2>
+      <div class="sheet">
+        <p>Por su gran extensión y por la historia, hay <b>dos grandes grupos</b>: el español septentrional y el meridional.</p>
+        <h3>4.1 Español septentrional</h3>
+        <p>Mitad norte y centro peninsular, e islas Baleares.</p>
+        <ul>
+          <li><span class="key">Leísmo</span>: usar <i>le</i> como complemento directo. <span class="ex">A Juan le vi ayer</span></li>
+          <li>En menor medida, <span class="key">laísmo</span> y <span class="key">loísmo</span>: usar <i>la</i> y <i>lo</i> como complemento indirecto. <span class="ex">La dije la verdad</span></li>
+        </ul>
+        <h3>4.2 Español meridional</h3>
+        <p>Mitad sur peninsular, Canarias y la América hispanohablante.</p>
+        <ul>
+          <li>Pronunciación <b>suave de la s</b> al final de sílaba o de palabra.</li>
+          <li>Se igualan los sonidos S y Z: <span class="key">seseo</span> (Z como S) y <span class="key">ceceo</span> (S como Z).</li>
+          <li>Pronunciación <b>aspirada de la J</b>.</li>
+          <li>Uso <b>correcto</b> de los pronombres: <i>lo, la</i> como complemento directo y <i>le</i> como indirecto.</li>
+        </ul>
+      </div>
+
+      <h2>5 · La modalidad lingüística canaria</h2>
+      <div class="sheet">
+        <h3>5.1 Origen</h3>
+        <ul>
+          <li>Es un <b>dialecto del español</b> que pertenece al español <b>meridional o atlántico</b>. Unos <b>dos millones</b> de hablantes.</li>
+          <li>Llegó en el <b>siglo XV</b>, cuando las islas pasaron a la corona de Castilla. Se impuso sobre las lenguas de origen <b>norteafricano</b> que se hablaban allí. Los que llegaron eran, sobre todo, <b>andaluces</b>.</li>
+          <li>Los barcos a Canarias y a América salían de <b>Sevilla</b>, y Canarias era <b>parada obligatoria</b> entre la Península y América. Por eso comparte rasgos con el español de <b>Andalucía y América</b>.</li>
+        </ul>
+      </div>
+      <div class="sheet">
+        <h3>5.2 Rasgos fónicos</h3>
+        <ul>
+          <li><b>Seseo</b>: no existe el sonido Z.</li>
+          <li><b>Aspiración de la S</b> al final de sílaba o de palabra.</li>
+          <li><b>Yeísmo</b>: LL y Y suenan igual, como Y.</li>
+          <li>Tendencia a <b>suavizar la CH</b>.</li>
+          <li>J <b>aspirada</b> o más relajada que en el centro y norte.</li>
+        </ul>
+      </div>
+      <div class="sheet">
+        <h3>5.3 Rasgos gramaticales</h3>
+        <ul>
+          <li><b>Ustedes</b> para la 2.ª persona del plural, con el verbo en 3.ª persona: <span class="ex">Ustedes ganaron el torneo</span></li>
+          <li><b>Sin leísmo, laísmo ni loísmo</b>, salvo el <span class="key">leísmo de cortesía</span>: <span class="ex">¿Puedo ayudarle, señor?</span></li>
+          <li>Preferencia por el <b>pretérito perfecto simple</b>: <span class="ex">Hoy desayuné gofio</span> (y no «he desayunado»).</li>
+          <li>Imperativo plural con el <b>subjuntivo</b>: <span class="ex">Apaguen las luces</span> (y no «apagad»).</li>
+        </ul>
+      </div>
+      <div class="sheet">
+        <h3>5.4 Rasgos léxicos</h3>
+        <ul>
+          <li>Palabras del <b>bereber</b>, sobre todo en nombres de persona (<span class="ex">Agoney, Guacimara, Gara</span>) y de lugar (<span class="ex">Timanfaya, Betancuria</span>).</li>
+          <li><span class="key">Arcaísmos</span> (palabras antiguas): <span class="ex">liviano, bravo, gaveta</span></li>
+          <li><span class="key">Guanchismos</span> (voces prehispánicas): <span class="ex">baifo, tabaiba, tajinaste, perenquén</span></li>
+          <li><span class="key">Andalucismos</span>: <span class="ex">embelesar, bocinegro</span>. <span class="key">Portuguesismos</span>: <span class="ex">magua, liña</span></li>
+        </ul>
+      </div>
+
+      <h2>6 · Lenguas cooficiales</h2>
+      <div class="sheet">
+        <h3>6.1 El gallego</h3>
+        <ul>
+          <li>Nació en el <b>noroeste</b>: Galicia, el reino de León y la parte de Portugal reconquistada.</li>
+          <li>Al principio era una sola lengua, el <b>galaicoportugués</b>; con la independencia de Portugal se separó en dos.</li>
+          <li>Quedó en el ámbito familiar y rural hasta el siglo XIX, cuando el <span class="key">Rexurdimento</span> la revalorizó y la llevó a las aulas y a la literatura.</li>
+          <li>Hoy: Galicia y zonas del oeste de Asturias, León y Zamora.</li>
+        </ul>
+      </div>
+      <div class="sheet">
+        <h3>6.2 El vasco o euskera</h3>
+        <ul>
+          <li>Es la <b>única lengua prerromana</b> que se ha conservado; por eso su gramática y su léxico son muy distintos de las lenguas románicas.</li>
+          <li>No se escribió hasta el <b>siglo XVI</b> (una antología de versos).</li>
+          <li>Vivió <b>fragmentado</b> porque no tenía una norma común.</li>
+          <li>Hoy es oficial en el País Vasco y se usa en la enseñanza, la Administración y los medios. También en el norte de Navarra y en el suroeste de Francia.</li>
+        </ul>
+      </div>
+      <div class="sheet">
+        <h3>6.3 El catalán</h3>
+        <ul>
+          <li>Nació en el <b>noreste</b> peninsular y con la Reconquista se extendió al reino de Valencia y a las Baleares.</li>
+          <li>En la Edad Media tuvo mucha literatura, pero en el <b>siglo XV</b> entró en <b>decadencia</b> y quedó en el ámbito familiar.</li>
+          <li>En el siglo XIX, la <span class="key">Renaixença</span> promovió su uso y su literatura.</li>
+          <li>A principios del siglo XX se fundó el <b>Instituto de Estudios Catalanes</b>, que fija sus normas.</li>
+          <li>La <b>Guerra Civil</b> lo volvió a relegar a casa. Desde <b>1979</b> es oficial en Cataluña y Baleares.</li>
+          <li>También es oficial en <b>Andorra</b> y se habla en una franja de Aragón, en el Rosellón francés y en Alguer (Cerdeña).</li>
+        </ul>
+        <h3>6.4 El valenciano</h3>
+        <p>Variedad del catalán con rasgos propios de pronunciación, morfología y vocabulario. En la Comunidad Valenciana son oficiales el español y el valenciano.</p>
+      </div>
+
+      <h2>7 · Otras variedades lingüísticas</h2>
+      <div class="sheet">
+        <p>No alcanzaron el desarrollo lingüístico y literario necesario para ser <b>lenguas de cultura</b>.</p>
+        <ul>
+          <li><span class="key">Asturleonés o bable</span>: hablas romances de Asturias, el oeste de Cantabria y el este de León. Hoy se llaman <b>bables asturianos</b>.</li>
+          <li><span class="key">Altoaragonés</span>: hablas de los valles pirenaicos del norte de Huesca. Por las <b>montañas</b> quedaron lejos del castellano y han sobrevivido.</li>
+          <li><span class="key">Aranés</span>: modalidad del <b>occitano</b> (sur de Francia) que se habla en el valle de Arán, en Lérida.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pres" data-topic="ame">
+      <h2>8 · El español de América</h2>
+      <div class="sheet">
+        <h3>8.1 Qué es</h3>
+        <p>El <span class="key">español de América</span> es el conjunto de variedades del español que se hablan en el continente americano, con rasgos distintos según la zona.</p>
+        <p>América es hoy el continente con <b>más hablantes nativos</b>. Pero hay grandes diferencias, por ejemplo entre Perú, Puerto Rico y Argentina. Se deben a:</p>
+        <ul>
+          <li>El <b>lugar de procedencia</b> de los españoles que llegaron.</li>
+          <li>La <b>influencia de las lenguas indígenas</b>.</li>
+          <li>La <b>falta de normas</b> comunes durante mucho tiempo.</li>
+        </ul>
+        <p>Comparte muchos rasgos con el español <b>meridional</b>, sobre todo con el de <b>Andalucía occidental</b> (Sevilla, Cádiz, Huelva) y <b>Canarias</b>.</p>
+      </div>
+      <div class="sheet">
+        <h3>8.2 Rasgos más significativos</h3>
+        <ul>
+          <li><b>Pronunciación</b> (sobre todo en las costas): J aspirada, aspiración de la s final y confusión de r y l al final (<span class="ex">Puelto Rico</span>). El <b>seseo</b> está generalizado.</li>
+          <li><b>Ustedes</b> como forma de confianza en plural. <i>Vosotros</i> prácticamente no existe.</li>
+          <li><span class="key">Voseo</span>: <i>vos</i> en lugar de <i>tú</i>. A veces afecta al pronombre y al verbo (<span class="ex">vos cantás</span>), otras solo al verbo (<span class="ex">tú cantás</span>) y otras solo al pronombre (<span class="ex">vos cantas</span>).</li>
+          <li><b>Léxico</b>: conserva palabras desaparecidas en España, palabras del español meridional (<span class="ex">estancia, maceta, habichuela</span>), voces de las lenguas indígenas y del inglés.</li>
+          <li>Pronombres <i>lo, la, le</i> según su origen: <b>no hay leísmo, laísmo ni loísmo</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- TARJETAS -->
+  <section class="cardzone" id="cards" hidden>
+    <button class="card" id="card" aria-live="polite"></button>
+    <div class="actions">
+      <button class="btn" id="prev">← Anterior</button>
+      <button class="btn primary" id="next">Siguiente →</button>
+      <button class="btn" id="shuffle-cards">Mezclar</button>
+      <span class="counter" id="counter"></span>
+    </div>
+  </section>
+
+  <!-- EXAMEN ESCRITO -->
+  <section class="exam" id="exam" hidden>
+    <p class="tip">Escribe como en el examen de verdad: frases completas, con tus palabras y con ejemplos. <b>Sin mirar los apuntes.</b> Lo que escribes se guarda solo en este navegador. Cuando acabes, descarga tus respuestas y pásamelas para corregirlas.</p>
+    <div id="questions" class="exam"></div>
+    <div class="actions">
+      <button class="btn primary" id="download">Descargar mis respuestas</button>
+      <button class="btn" id="copy">Copiar mis respuestas</button>
+      <button class="btn danger" id="clear">Borrar y empezar de nuevo</button>
+      <span class="status" id="status" aria-live="polite"></span>
+    </div>
+  </section>
+</div>
+
+<script>
+// Tarjetas: [parte, pregunta, respuesta]
+const CARDS = [
+  ["esp", "¿Qué significa que España es un Estado plurilingüe?", "Que en un mismo Estado conviven varias lenguas: el español, oficial en todo el territorio, y tres cooficiales. No que todos hablen varias lenguas."],
+  ["esp", "Las tres lenguas cooficiales", "El catalán (valenciano en la Comunidad Valenciana), el vasco o euskera y el gallego."],
+  ["esp", "Pueblos prerromanos de la Península", "Norte: celtas, astures, cántabros y vascos. Sur y este: íberos. Y comerciantes: tartesios, griegos y fenicios."],
+  ["esp", "¿Cuándo llega la romanización y qué supone?", "En el siglo III a. C. Los romanos imponen su organización y los pobladores adoptan poco a poco el latín como lengua común."],
+  ["esp", "Latín clásico y latín vulgar", "Clásico: el de los hablantes instruidos. Vulgar: el del pueblo llano."],
+  ["esp", "¿Cómo nacen las lenguas romances?", "En el siglo V, los pueblos germánicos hacen caer el Imperio romano y el latín vulgar se fragmenta en variedades que darán lugar a las lenguas romances."],
+  ["esp", "¿Por qué sobrevivió el vasco?", "Porque en esa zona la romanización fue menos intensa. Es la única lengua prerromana que sobrevivió."],
+  ["esp", "¿Qué pasó en 711?", "Árabes, sirios y beréberes derrotan a los visigodos y casi toda la Península queda bajo dominio árabe."],
+  ["esp", "Mudéjares, moriscos y mozárabes", "Mudéjares y moriscos: musulmanes en zonas cristianas. Mozárabes: cristianos en territorio musulmán que conservaron su lengua."],
+  ["esp", "Árabe y mozárabe", "El árabe era la lengua de cultura; el mozárabe, la más hablada, la del pueblo."],
+  ["esp", "Las seis variedades de finales del siglo XV", "Vasco (no románico); galaicoportugués, asturleonés, castellano, altoaragonés y catalán (románicos)."],
+  ["esp", "¿Dónde nació el castellano?", "En la actual Cantabria, el norte de Burgos y La Rioja. Creció con la expansión del reino de Castilla."],
+  ["esp", "Alfonso X el Sabio", "En el siglo XIII hizo del castellano la lengua oficial del reino, fijó sus normas y desarrolló su literatura."],
+  ["esp", "El español fuera de España y en el mundo", "Muchos países de América y oficial en Guinea Ecuatorial. Segunda lengua materna del mundo, casi 500 millones, tras el chino mandarín."],
+  ["esp", "Español septentrional: dónde y rasgos", "Mitad norte, centro y Baleares. Leísmo (le como CD) y, en menor medida, laísmo y loísmo (la y lo como CI)."],
+  ["esp", "Español meridional: dónde y rasgos", "Mitad sur, Canarias y América. S final suave, seseo y ceceo, J aspirada y uso correcto de lo, la, le."],
+  ["esp", "Origen del español de Canarias", "Llegó en el siglo XV con la incorporación a Castilla, sobre todo con andaluces, y se impuso a las lenguas norteafricanas de las islas."],
+  ["esp", "¿Por qué el canario se parece al andaluz y al de América?", "Los barcos salían de Sevilla y Canarias era parada obligatoria entre la Península y América."],
+  ["esp", "Rasgos fónicos del canario", "Seseo, aspiración de la S, yeísmo, CH suave y J aspirada o relajada."],
+  ["esp", "Rasgos gramaticales del canario", "Ustedes en vez de vosotros, sin leísmo (salvo el de cortesía), pretérito perfecto simple (hoy desayuné) e imperativo con subjuntivo (apaguen)."],
+  ["esp", "Rasgos léxicos del canario", "Palabras del bereber (Agoney, Timanfaya), arcaísmos (gaveta), guanchismos (baifo, perenquén), andalucismos (embelesar) y portuguesismos (magua, liña)."],
+  ["esp", "El gallego: origen y recuperación", "Nació en el noroeste como galaicoportugués; se separó del portugués. Quedó en casa hasta el Rexurdimento (siglo XIX)."],
+  ["esp", "El euskera", "Única lengua prerromana conservada. Escrito desde el siglo XVI. Fragmentado sin norma común. Hoy oficial en el País Vasco."],
+  ["esp", "El catalán: historia", "Nace en el noreste y se extiende a Valencia y Baleares. Decadencia en el s. XV, Renaixença en el XIX, Instituto de Estudios Catalanes a inicios del XX, relegado tras la Guerra Civil y oficial desde 1979."],
+  ["esp", "¿Qué es el valenciano?", "Una variedad del catalán con rasgos propios. Oficial en la Comunidad Valenciana junto al español."],
+  ["esp", "Asturleonés, altoaragonés y aranés", "Bable: Asturias, oeste de Cantabria y este de León. Altoaragonés: valles del norte de Huesca. Aranés: occitano del valle de Arán (Lérida)."],
+  ["ame", "¿Qué es el español de América?", "El conjunto de variedades del español que se hablan en América, con rasgos distintos según la zona."],
+  ["ame", "¿Por qué hay diferencias entre las variedades americanas?", "Por la procedencia de los españoles que llegaron, la influencia de las lenguas indígenas y la falta de normas durante mucho tiempo."],
+  ["ame", "¿A qué variedad de España se parece?", "Al español meridional, sobre todo al de Andalucía occidental (Sevilla, Cádiz, Huelva) y Canarias."],
+  ["ame", "Pronunciación del español de América", "J aspirada, aspiración de la s final, confusión de r y l al final y seseo generalizado."],
+  ["ame", "¿Qué es el voseo? Tres tipos", "Usar vos en lugar de tú. Pronombre y verbo (vos cantás), solo verbo (tú cantás) o solo pronombre (vos cantas)."],
+  ["ame", "Léxico del español de América", "Palabras desaparecidas en España, del español meridional (estancia, maceta, habichuela), de lenguas indígenas y del inglés."],
+  ["ame", "¿Hay leísmo en América?", "No: lo, la y le se usan según su origen, sin leísmo, laísmo ni loísmo. Y ustedes sustituye a vosotros."],
+];
+
+// Examen escrito: [id fijo (para guardar la respuesta), parte, pregunta]
+const EXAM = [
+  ["e1", "esp", "¿Qué significa que España es un Estado plurilingüe? ¿Cuáles son sus lenguas oficiales?"],
+  ["e2", "esp", "Explica el origen de las lenguas de España: los pueblos prerromanos, la romanización y la llegada de los pueblos germánicos. ¿Por qué sobrevivió el vasco?"],
+  ["e3", "esp", "Explica la presencia del árabe en la Península y la Reconquista. ¿Qué variedades lingüísticas había a finales del siglo XV?"],
+  ["e4", "esp", "Explica el origen y la historia del castellano o español y su situación actual en el mundo."],
+  ["e5", "esp", "Explica las diferencias entre el español septentrional y el meridional: dónde se hablan y sus rasgos."],
+  ["e6", "esp", "¿Cómo llegó el español a Canarias y por qué comparte rasgos con el de Andalucía y América?"],
+  ["e7", "esp", "Explica los rasgos fónicos, gramaticales y léxicos del español de Canarias, con ejemplos."],
+  ["e8", "esp", "Explica la historia del gallego, del euskera y del catalán. ¿Qué es el valenciano?"],
+  ["e9", "esp", "¿Qué son el asturleonés, el altoaragonés y el aranés? ¿Dónde se hablan y por qué no se consideran lenguas de cultura?"],
+  ["a1", "ame", "¿Qué es el español de América? ¿Por qué hay diferencias entre sus variedades y a qué variedad de España se parece?"],
+  ["a2", "ame", "Explica los rasgos más significativos del español de América. Explica los tres tipos de voseo con un ejemplo de cada uno."],
+  ["a3", "ame", "Di qué rasgo aparece en cada caso y dónde se da: a) «Vos cantás muy bien». b) «Ustedes ganaron el torneo». c) «A Juan le vi ayer». d) «Hoy desayuné gofio». e) «¿Puedo ayudarle, señor?»."],
+];
+
+const NAMES = { esp: "Las lenguas de España", ame: "El español de América" };
+const STORE_KEY = "lengua-tema2-examen";
+
+let topic = "all";
+let mode = "notes";
+let cardOrder = CARDS.map((_, i) => i);
+let cardPos = 0;
+let flipped = false;
+let answers = {};
+let clearArmed = false;
+
+const $ = id => document.getElementById(id);
+const inTopic = item => topic === "all" || item === topic;
+const shuffle = arr => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const countWords = s => (s.trim().match(/\S+/g) || []).length;
+
+// El borrador del examen se guarda solo en este navegador, por si cierras la página sin querer
+try { answers = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch { answers = {}; }
+function saveDraft() { try { localStorage.setItem(STORE_KEY, JSON.stringify(answers)); } catch {} }
+
+function visibleCards() { return cardOrder.filter(i => inTopic(CARDS[i][0])); }
+function visibleExam() { return EXAM.filter(q => inTopic(q[1])); }
+
+function renderNotes() {
+  document.querySelectorAll(".pres").forEach(p => { p.hidden = !inTopic(p.dataset.topic); });
+}
+
+function renderCard() {
+  const list = visibleCards();
+  if (cardPos >= list.length) cardPos = 0;
+  if (cardPos < 0) cardPos = list.length - 1;
+  const [t, q, a] = CARDS[list[cardPos]];
+  $("card").innerHTML = `<span class="tag">${NAMES[t]}</span><span class="q">${q}</span>` +
+    (flipped ? `<span class="a">${a}</span>` : `<span class="hint">Piensa la respuesta y toca la tarjeta para comprobarla.</span>`);
+  $("counter").textContent = `${cardPos + 1} / ${list.length}`;
+}
+
+function renderExam() {
+  $("questions").innerHTML = visibleExam().map(([id, t, q], n) => {
+    const text = answers[id] || "";
+    return `<div class="qcard"><span class="num">Pregunta ${n + 1} · ${NAMES[t]}</span>` +
+      `<label for="a-${id}">${q}</label>` +
+      `<textarea id="a-${id}" data-id="${id}" spellcheck="true" placeholder="Escribe aquí tu respuesta…">${esc(text)}</textarea>` +
+      `<span class="words" id="w-${id}">${countWords(text)} palabras</span></div>`;
+  }).join("");
+  updateStatus();
+}
+
+function updateStatus(msg, cls) {
+  const s = $("status");
+  if (msg) { s.textContent = msg; s.className = "status " + (cls || ""); return; }
+  const list = visibleExam();
+  const done = list.filter(([id]) => (answers[id] || "").trim()).length;
+  s.textContent = `${done} de ${list.length} preguntas contestadas`;
+  s.className = "status";
+}
+
+function render() {
+  $("notes").hidden = mode !== "notes";
+  $("cards").hidden = mode !== "cards";
+  $("exam").hidden = mode !== "exam";
+  if (mode === "notes") renderNotes();
+  if (mode === "cards") { flipped = false; renderCard(); }
+  if (mode === "exam") renderExam();
+}
+
+// El archivo que me pasas para corregir: cada pregunta con tu respuesta debajo
+function buildFile() {
+  const now = new Date();
+  const when = now.toLocaleString("es-ES", { dateStyle: "full", timeStyle: "short" });
+  const scope = topic === "all" ? "España y América" : NAMES[topic];
+  let out = `# Examen escrito · Lengua · Unidad 2\n\n- Hecho el: ${when}\n- Contenido: ${scope}\n\n`;
+  visibleExam().forEach(([id, t, q], n) => {
+    const a = (answers[id] || "").trim();
+    out += `## Pregunta ${n + 1} (${NAMES[t]})\n\n**${q}**\n\n${a || "_(sin contestar)_"}\n\n`;
+  });
+  const pad = x => String(x).padStart(2, "0");
+  const name = `examen-tema2-${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}.md`;
+  return { name, text: out };
+}
+
+async function download() {
+  const { name, text } = buildFile();
+  const downloads = window.claude ? await window.claude.use("downloads") : null;
+  if (downloads) {
+    try {
+      await downloads.save({ filename: name, data: text });
+      updateStatus(`Descargado: ${name}`, "good");
+    } catch (err) {
+      if (err && err.code === "declined") updateStatus("Descarga cancelada.", "meh");
+      else if (err && err.code === "rate_limited") updateStatus("Ya hay una descarga abierta. Espera un momento y vuelve a pulsar.", "meh");
+      else updateStatus("No se ha podido descargar aquí. Usa «Copiar mis respuestas».", "meh");
+    }
+    return;
+  }
+  // Si abres el archivo directamente en el navegador (sin Claude), se descarga de la forma normal
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "text/markdown" }));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  updateStatus(`Descargado: ${name}`, "good");
+}
+
+async function copy() {
+  const { text } = buildFile();
+  try {
+    await navigator.clipboard.writeText(text);
+    updateStatus("Copiado. Pégalo en el chat de Claude.", "good");
+  } catch {
+    updateStatus("No se ha podido copiar. Usa «Descargar mis respuestas».", "meh");
+  }
+}
+
+function press(container, attr, value) {
+  container.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset[attr] === value)));
+}
+
+$("topics").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  topic = b.dataset.t; press(e.currentTarget, "t", topic); cardPos = 0; render();
+});
+$("modes").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  mode = b.dataset.m; press(e.currentTarget, "m", mode); render();
+});
+
+$("card").addEventListener("click", () => { flipped = !flipped; renderCard(); });
+$("next").addEventListener("click", () => { cardPos++; flipped = false; renderCard(); });
+$("prev").addEventListener("click", () => { cardPos--; flipped = false; renderCard(); });
+$("shuffle-cards").addEventListener("click", () => { shuffle(cardOrder); cardPos = 0; flipped = false; renderCard(); });
+
+$("questions").addEventListener("input", e => {
+  const ta = e.target.closest("textarea"); if (!ta) return;
+  answers[ta.dataset.id] = ta.value;
+  $("w-" + ta.dataset.id).textContent = `${countWords(ta.value)} palabras`;
+  saveDraft();
+  updateStatus();
+});
+$("download").addEventListener("click", download);
+$("copy").addEventListener("click", copy);
+// Borrar pide confirmación pulsando dos veces, para no perder lo escrito por un toque sin querer
+$("clear").addEventListener("click", e => {
+  if (!clearArmed) {
+    clearArmed = true;
+    e.currentTarget.textContent = "¿Seguro? Pulsa otra vez para borrar";
+    setTimeout(() => { clearArmed = false; $("clear").textContent = "Borrar y empezar de nuevo"; }, 4000);
+    return;
+  }
+  clearArmed = false;
+  e.currentTarget.textContent = "Borrar y empezar de nuevo";
+  visibleExam().forEach(([id]) => delete answers[id]);
+  saveDraft();
+  renderExam();
+  updateStatus("Respuestas borradas.", "");
+});
+
+render();
+</script>
+
+</body>
+</html>
